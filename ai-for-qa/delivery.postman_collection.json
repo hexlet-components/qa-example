@@ -1,0 +1,87 @@
+{
+  "info": {
+    "name": "Проверка доставки",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://raw.githubusercontent.com/hexlet-components/qa-example/main/ai-for-qa/responses"
+    }
+  ],
+  "item": [
+    {
+      "name": "Эталон с промокодом",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/reference-promo.json",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reference-promo.json"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Новая версия с промокодом",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/candidate-promo.json",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "candidate-promo.json"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Новая версия без скидки",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/candidate-control.json",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "candidate-control.json"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Новая версия выше порога",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/candidate-above.json",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "candidate-above.json"
+          ]
+        }
+      }
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test(\"Доставка бесплатна\", function () {",
+          "  pm.expect(pm.response.json().delivery_fee).to.equal(0);",
+          "});"
+        ]
+      }
+    }
+  ]
+}
