@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Iterable, Sequence
 
 from checkout import CURRENT, REVISIONS
+from retry import observe
 
 REPORTS = Path(__file__).resolve().parent / "reports"
 INPUTS = ((2999, 250), (3000, 0), (3001, 0))
@@ -78,8 +79,7 @@ def replay() -> None:
     rows = []
     for policy in ("fixed-delay", "wait-ready"):
         for attempt, delay in enumerate((1, 3, 1, 3), 1):
-            read = 2 if policy == "fixed-delay" else min(delay, 4)
-            actual = REVISIONS["fixed"].delivery(3000) if read >= delay else "pending"
+            read, actual = observe(policy, delay)
             rows.append(
                 (
                     policy,
