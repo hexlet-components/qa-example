@@ -1,0 +1,9 @@
+period,run,revision,dataset,submitted_min,result_min,retries,investigation_min
+before,1,fixed,retail,60,68,0,0
+before,2,fixed,retail,120,129,1,6
+before,3,fixed,retail,180,187,0,0
+before,4,fixed,retail,240,248,1,6
+after,1,fixed,retail,60,64,0,0
+after,2,fixed,retail,120,125,1,6
+after,3,fixed,retail,180,183,0,0
+after,4,fixed,retail,240,244,1,6

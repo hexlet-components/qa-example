@@ -1,0 +1,13 @@
+mode,second,worker,action,cart,expected_subtotal,stored_subtotal,status
+serial,0,0,save,cart,2999,2999,SAVED
+serial,4,0,check,cart,2999,2999,PASS
+serial,4,1,save,cart,3000,3000,SAVED
+serial,8,1,check,cart,3000,3000,PASS
+shared,0,0,save,cart,2999,2999,SAVED
+shared,0,1,save,cart,3000,3000,SAVED
+shared,4,0,check,cart,2999,3000,FAIL
+shared,4,1,check,cart,3000,3000,PASS
+isolated,0,0,save,cart-0,2999,2999,SAVED
+isolated,0,1,save,cart-1,3000,3000,SAVED
+isolated,4,0,check,cart-0,2999,2999,PASS
+isolated,4,1,check,cart-1,3000,3000,PASS

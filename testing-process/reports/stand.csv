@@ -1,0 +1,4 @@
+time,event,stand,revision,dataset,delivery
+10:00,check,qa-1,boundary,retail,250
+10:05,deploy,qa-1,fixed,retail,
+10:08,check,qa-1,fixed,retail,0

@@ -1,0 +1,51 @@
+name: Checkout delivery
+on:
+  pull_request:
+    paths:
+      - testing-process/**
+      - .github/workflows/checkout.yml
+  push:
+    branches: [main]
+    paths:
+      - testing-process/**
+      - .github/workflows/checkout.yml
+  schedule:
+    - cron: '15 2 * * *'
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Archived application revision
+        type: choice
+        options: [fixed, boundary, original]
+        default: fixed
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check delivery
+        shell: bash
+        working-directory: testing-process
+        env:
+          EVENT: ${{ github.event_name }}
+          REVISION: ${{ inputs.revision }}
+        run: |
+          suite=check
+          if [[ "$EVENT" == schedule ]]; then suite=night; fi
+          args=()
+          if [[ -n "$REVISION" ]]; then args+=(--revision "$REVISION"); fi
+          python3 run.py "$suite" "${args[@]}" | tee result.log
+      - name: Save report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: delivery-report
+          path: testing-process/result.log

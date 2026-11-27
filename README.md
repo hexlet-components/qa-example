@@ -3,3 +3,5 @@
 # qa-example
 
 Repository contains testing artefacts for QA projects.
+
+[Учебный проект по организации тестирования](testing-process/README.md) содержит проверки доставки, историю запусков и отчёты для разбора.

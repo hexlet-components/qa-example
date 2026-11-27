@@ -1,0 +1,9 @@
+policy,attempt,revision,cart,response_s,read_s,actual,status
+fixed-delay,1,fixed,clean,1,2,0,PASS
+fixed-delay,2,fixed,clean,3,2,pending,FAIL
+fixed-delay,3,fixed,clean,1,2,0,PASS
+fixed-delay,4,fixed,clean,3,2,pending,FAIL
+wait-ready,1,fixed,clean,1,1,0,PASS
+wait-ready,2,fixed,clean,3,3,0,PASS
+wait-ready,3,fixed,clean,1,1,0,PASS
+wait-ready,4,fixed,clean,3,3,0,PASS

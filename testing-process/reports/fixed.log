@@ -1,0 +1,4 @@
+revision=fixed dataset=retail currency=RUB
+subtotal=2999 expected=250 actual=250 status=PASS
+subtotal=3000 expected=0 actual=0 status=PASS
+subtotal=3001 expected=0 actual=0 status=PASS
