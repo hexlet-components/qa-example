@@ -18,7 +18,14 @@
 
 ## Запуск
 
-Скачайте репозиторий кнопкой **Code → Download ZIP** или склонируйте его. Для просмотра материалов достаточно открыть каталог _testing-process/reports_. Чтобы воспроизвести расчёты, из каталога _testing-process_ запустите Python 3.9 или новее.
+Склонируйте репозиторий.
+
+```bash
+git clone https://github.com/hexlet-components/qa-example.git
+cd qa-example/testing-process
+```
+
+Для просмотра материалов достаточно открыть каталог _testing-process/reports_. Чтобы воспроизвести расчёты, из каталога _testing-process_ запустите Python 3.9 или новее.
 
 ```bash
 python3 run.py check
